@@ -1,17 +1,17 @@
 name: Export equipment report
 
-on: 
+on:
   workflow_dispatch:
     inputs:
       status:
-      description: Which equipment status should the report include?
-      required: true
-      type: choice
-      options:
-      - available
-      - loaned
+        description: Which equipment status should the report include?
+        required: true
+        type: choice
+        options:
+          - available
+          - loaned
 
-permissions: 
+permissions:
   contents: read
 
 jobs:
@@ -20,11 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Generate CSV
-      env:
-        STATUS: ${{ inputs.status }}
-      run: |
-        awk -F, -v status="$STATUS" 'NR == 1 || $2 == status' equipment.csv > report.csv
-        cat report.csv
+        env:
+          STATUS: ${{ inputs.status }}
+        run: |
+          awk -F, -v status="$STATUS" 'NR == 1 || $2 == status' equipment.csv > report.csv
+          cat report.csv
       - uses: actions/upload-artifact@v4
         with:
           name: equipment-${{ inputs.status }}
